@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'analytics_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5F77TCV88J"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-5F77TCV88J');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Benefides Technologies - Global Technology &amp; Consulting</title>
@@ -135,6 +152,17 @@
       .services-grid { grid-template-columns:1fr; }
       .nav-logo img { height:30px; }
     }
+
+    .cookie-consent { position:fixed; bottom:0; left:0; right:0; z-index:1000; background:var(--bg-card); border-top:1px solid var(--border); padding:1.25rem 2rem; display:none; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; box-shadow:0 -10px 30px rgba(0,0,0,0.3); }
+    .cookie-consent.show { display:flex; }
+    .cookie-consent p { font-size:0.85rem; color:var(--text-secondary); line-height:1.6; margin:0; flex:1; min-width:240px; }
+    .cookie-consent-actions { display:flex; gap:0.75rem; flex-shrink:0; }
+    .cookie-consent-actions button { padding:0.6rem 1.4rem; border-radius:6px; font-weight:600; font-size:0.85rem; cursor:pointer; border:none; transition:all 0.2s; }
+    .cookie-accept-btn { background:var(--teal); color:#fff; }
+    .cookie-accept-btn:hover { background:var(--teal-light); }
+    .cookie-decline-btn { background:transparent; color:var(--text-secondary); border:1px solid var(--border); }
+    .cookie-decline-btn:hover { color:var(--text-primary); border-color:var(--text-secondary); }
+    @media (max-width:640px) { .cookie-consent { padding:1rem 1.25rem; } }
   </style>
 </head>
 <body>
@@ -258,10 +286,10 @@
     <div>
       <h5>Contact</h5>
       <ul>
-        <li><span>W Pheasant Trail,<br>Mount Prospect, 60056,<br>IL, US</span></li>
+        <li><span>122 South Michigan Avenue, Suite 1390,<br>Chicago, IL 60603</span></li>
         <li style="margin-top:0.75rem;"><a href="mailto:support@benefidestechnologies.com">support@benefidestechnologies.com</a></li>
-        <li><a href="tel:+18472223941">+1-847 222 3941</a><br>
-      <a href="tel:+18478001288">+1-847 800 1288</a>
+        <li><a href="tel:+13123009766">(312) 300-9766</a></li>
+        <li>Fax: (312) 300-9776</li>
       </ul>
     </div>
     <div>
@@ -290,6 +318,45 @@
   window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); });
   const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+<div class="cookie-consent" id="cookie-consent-banner">
+  <p>We use cookies to analyze site traffic and improve your experience. By clicking "Accept", you consent to our use of cookies for analytics purposes.</p>
+  <div class="cookie-consent-actions">
+    <button type="button" class="cookie-decline-btn" id="cookie-decline">Decline</button>
+    <button type="button" class="cookie-accept-btn" id="cookie-accept">Accept</button>
+  </div>
+</div>
+<script>
+  (function () {
+    function applyConsent(state) {
+      gtag('consent', 'update', {
+        'ad_storage': state,
+        'analytics_storage': state,
+        'ad_user_data': state,
+        'ad_personalization': state
+      });
+    }
+    var stored = localStorage.getItem('bft_cookie_consent');
+    var banner = document.getElementById('cookie-consent-banner');
+    if (stored === 'granted' || stored === 'denied') {
+      applyConsent(stored);
+    } else if (banner) {
+      banner.classList.add('show');
+    }
+    var acceptBtn = document.getElementById('cookie-accept');
+    var declineBtn = document.getElementById('cookie-decline');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () {
+      localStorage.setItem('bft_cookie_consent', 'granted');
+      applyConsent('granted');
+      banner.classList.remove('show');
+    });
+    if (declineBtn) declineBtn.addEventListener('click', function () {
+      localStorage.setItem('bft_cookie_consent', 'denied');
+      applyConsent('denied');
+      banner.classList.remove('show');
+    });
+  })();
 </script>
 </body>
 </html>
